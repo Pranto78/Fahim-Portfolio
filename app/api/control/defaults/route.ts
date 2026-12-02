@@ -1,13 +1,11 @@
-import { NextResponse } from "next/server";
-import { isControlRequest } from "@/lib/content/control-auth";
-import { getDefaultContent } from "@/lib/content/defaults";
+import { NextRequest, NextResponse } from "next/server";
+import { DEFAULT_CONTENT } from "@/lib/content/defaults";
+import { isControlRequest } from "@/lib/controlAuth";
 
-export const dynamic = "force-dynamic";
-
-// remoteControl reads the hardcoded content from here. Secret-protected.
-export async function GET(req: Request) {
+// remoteControl reads the hardcoded defaults from here, so they only live in this repo.
+export async function GET(req: NextRequest) {
   if (!isControlRequest(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  return NextResponse.json(getDefaultContent(), { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json(DEFAULT_CONTENT, { headers: { "Cache-Control": "no-store" } });
 }

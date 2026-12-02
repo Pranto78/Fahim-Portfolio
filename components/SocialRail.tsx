@@ -3,16 +3,10 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Instagram, Linkedin, Facebook, Github, type LucideIcon } from "lucide-react";
 import { THEME } from "@/config/theme.config";
-import { PERSON } from "@/data/person";
+import { useContent } from "./ContentProvider";
 
 type Social = { label: string; href: string; icon: LucideIcon; accent: string };
 
-const SOCIALS: Social[] = [
-  { label: "Instagram", href: PERSON.instagram, icon: Instagram, accent: "#E1306C" },
-  { label: "LinkedIn", href: PERSON.linkedin, icon: Linkedin, accent: "#0A94E0" },
-  { label: "Facebook", href: PERSON.facebook, icon: Facebook, accent: "#1877F2" },
-  { label: "GitHub", href: PERSON.github, icon: Github, accent: THEME.text },
-];
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -52,15 +46,24 @@ function SocialButton({ s }: { s: Social }) {
 }
 
 export default function SocialRail() {
+  const { profile: PERSON } = useContent();
+  // Empty links (cleared in remoteControl) are hidden.
+  const SOCIALS: Social[] = [
+    { label: "Instagram", href: PERSON.instagram, icon: Instagram, accent: "#E1306C" },
+    { label: "LinkedIn", href: PERSON.linkedin, icon: Linkedin, accent: "#0A94E0" },
+    { label: "Facebook", href: PERSON.facebook, icon: Facebook, accent: "#1877F2" },
+    { label: "GitHub", href: PERSON.github, icon: Github, accent: THEME.text },
+  ].filter((s) => s.href);
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+    <div className="social-rail-inner" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
       {/* top connector line */}
-      <div style={{ width: 2, height: 44, background: `linear-gradient(${THEME.cyan}, transparent)`, opacity: 0.5 }} />
+      <div className="social-rail-line" style={{ width: 2, height: 44, background: `linear-gradient(${THEME.cyan}, transparent)`, opacity: 0.5 }} />
       <motion.div
         initial="hidden"
         whileInView="show"
         viewport={{ once: true }}
         variants={{ show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } } }}
+        className="social-rail-list"
         style={{ display: "flex", flexDirection: "column", gap: 14 }}
       >
         {SOCIALS.map((s) => (
@@ -68,7 +71,7 @@ export default function SocialRail() {
         ))}
       </motion.div>
       {/* bottom connector line */}
-      <div style={{ width: 2, height: 44, background: `linear-gradient(transparent, ${THEME.violet})`, opacity: 0.5 }} />
+      <div className="social-rail-line" style={{ width: 2, height: 44, background: `linear-gradient(transparent, ${THEME.violet})`, opacity: 0.5 }} />
     </div>
   );
 }
