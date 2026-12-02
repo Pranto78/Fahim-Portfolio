@@ -1,5 +1,8 @@
 import "server-only";
 import { MongoClient, type Db } from "mongodb";
+import dns from "dns";
+// Node's own DNS resolver refuses Atlas SRV lookups on some networks (querySrv ECONNREFUSED).
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const flag = (name: string) => {
   const v = process.env[name]?.trim().toLowerCase();
